@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dining Philosophers Simulation</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+<header>
+<h1>Dining Philosophers Simulation</h1>
+<p>Visualize deadlock and deadlock prevention in the classic synchronization problem.</p>
+</header>
+
+<section class="controls">
+<label>Mode:
+<select id="mode">
+<option value="deadlock">Deadlock Demonstration</option>
+<option value="safe">Deadlock Prevention</option>
+</select>
+</label>
+<label>Speed:
+<input id="speed" type="range" min="200" max="1500" value="700">
+</label>
+<button id="start">Start</button>
+<button id="pause">Pause</button>
+<button id="reset">Reset</button>
+</section>
+
+<main>
+<section class="table-area">
+<div id="table" class="table"></div>
+</section>
+
+<section class="panel">
+<h2>Philosophers</h2>
+<div id="philosophers"></div>
+<h2>Event Log</h2>
+<div id="log" class="log"></div>
+</section>
+</main>
+
+<section class="info">
+<h2>How it works</h2>
+<p>Five philosophers sit around a table. Each philosopher needs two forks to eat: the fork on the left and the fork on the right.</p>
+<div class="grid">
+<div><h3>Deadlock</h3><p>Every philosopher takes one fork and waits for the second fork. Nobody can continue, creating a circular wait.</p></div>
+<div><h3>Prevention</h3><p>The simulation uses a waiter rule that allows at most four philosophers to compete for forks at once, preventing circular wait.</p></div>
+</div>
+</section>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
